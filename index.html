@@ -143,7 +143,7 @@ function renderCalendar(){
  upcomingEvents.innerHTML=upcoming.length?upcoming.map(e=>'<div class="event-row"><div><b>'+esc(e.title)+'</b><small>'+esc(e.date)+(e.time?' · '+esc(e.time):'')+(e.details?' · '+esc(e.details):'')+'</small></div><button onclick="removeEvent(\''+esc(e.id)+'\')" aria-label="Delete event">×</button></div>').join(""):'<p class="sub">No upcoming events. Add one to plan your day.</p>';
 }
 eventModal.addEventListener("click",e=>{if(e.target===eventModal)closeEvent()});
-\n
+
 const themePresets={
  purple:{accent:"#9560e8",light:"#c6a5ff",bg:"#0d0a14",panel:"#191322",panel2:"#241a31",line:"#392a49",txt:"#f7f2ff",muted:"#ad9fbc",glow:"#38204f"},
  blue:{accent:"#3988e8",light:"#9bcaff",bg:"#08111d",panel:"#111e2d",panel2:"#192b40",line:"#29435e",txt:"#f2f7ff",muted:"#9eafc4",glow:"#163d68"},
