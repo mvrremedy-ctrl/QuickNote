@@ -109,7 +109,8 @@ body{background:radial-gradient(ellipse at 50% -20%,var(--glow) 0,transparent 48
 </div></div>
 
 <script>
-let items=[]try{items=JSON.parse(localStorage.getItem("quicknote_items")||"[]");if(!Array.isArray(items))items=[]}catch(e){items=[]}
+let items=[];
+try{items=JSON.parse(localStorage.getItem("quicknote_items")||"[]");if(!Array.isArray(items))items=[]}catch(e){items=[]}
 let currentType="note",editingId=null;
 function store(){localStorage.setItem("quicknote_items",JSON.stringify(items))}
 function switchTab(type){currentType=type;notesTab.classList.toggle("active",type==="note");scriptsTab.classList.toggle("active",type==="script");listTitle.textContent=type==="note"?"Your notes":"Your scripts";render()}
