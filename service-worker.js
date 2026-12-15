@@ -1,4 +1,4 @@
-const CACHE_NAME = "quicknote-v6";
+const CACHE_NAME = "quicknote-v7";
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icons/quicknote.svg", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", event => {
