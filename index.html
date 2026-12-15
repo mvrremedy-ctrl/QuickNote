@@ -1,182 +1,73 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d0a14">
-<title>QuickNote</title>
-<meta name="description" content="Keep your notes, scripts and thoughts together in QuickNote.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d0a14">
+<title>QuickNote</title>
+<meta name="description" content="Keep your notes, scripts and plans together.">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icons/quicknote.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-:root{--bg:#0d0a14;--panel:#191322;--panel2:#241a31;--line:#392a49;--txt:#f7f2ff;--muted:#ad9fbc;--purple:#9560e8;--light:#c6a5ff}
-*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#38204f 0,transparent 48%),var(--bg);color:var(--txt);font-family:Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
-.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px max(18px,calc((100% - 1000px)/2));background:#0d0a14ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800}.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#c6a5ff,#7040bb)}.brand span{color:var(--light)}
-.icon{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--txt)}
-main{max-width:1000px;margin:auto;padding:30px 18px 70px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 24px}.eyebrow{color:var(--light);font-size:10px;font-weight:bold;letter-spacing:2px;margin-bottom:9px}h1{font-size:clamp(27px,5vw,38px);letter-spacing:-1px;margin-bottom:8px}.sub{color:var(--muted);font-size:14px;line-height:1.5}
-.primary{border:0;border-radius:12px;padding:13px 17px;background:linear-gradient(135deg,#a875f1,#7544c1);color:white;font-weight:bold;box-shadow:0 8px 22px #7544c144}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:22px}.stat{padding:15px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#241a31,#15101d)}.stat strong{display:block;font-size:23px;margin-bottom:4px}.stat span{font-size:11px;color:var(--muted)}
-.toolbar{display:flex;gap:10px;margin-bottom:15px}.searchbox{position:relative;flex:1}.searchbox b{position:absolute;left:13px;top:12px;color:var(--muted);font-size:18px}.search,.filter,.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--txt);outline:none}.search{padding-left:39px}.filter{max-width:150px}.search:focus,.field:focus,.filter:focus{border-color:var(--light);box-shadow:0 0 0 3px #9560e822}
-.tabs{display:flex;gap:8px;margin-bottom:17px}.tab{padding:10px 15px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--muted);font-weight:bold;font-size:13px}.tab.active{background:#7544c1;color:white;border-color:#a875f1}
-.listhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px}.listhead h2{font-size:16px}.count{font-size:12px;color:var(--muted)}
-.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:13px}.note{padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,#241a31,#171220);min-width:0;box-shadow:0 8px 24px #0002}.notehead{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}.tag{padding:5px 9px;border-radius:20px;background:#7040bb40;color:#d7c0ff;font-size:10px;font-weight:bold}.note h3{font-size:16px;line-height:1.4;margin-bottom:8px;overflow-wrap:anywhere}.note p{color:#b9aec7;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;min-height:82px}.meta{color:#8f809f;font-size:11px;margin-top:13px}.buttons{display:flex;gap:7px;margin-top:14px}.buttons button{flex:1;padding:9px 6px;border:1px solid #40304f;border-radius:9px;background:#2b2038;color:#e3d3fa;font-size:12px}.buttons .del{flex:0 0 38px;background:#3a202c;color:#ffafc0}
-.empty{grid-column:1/-1;text-align:center;padding:52px 15px;border:1px dashed #49365f;border-radius:16px;color:var(--muted)}.empty .emoji{font-size:35px;margin-bottom:10px}.empty h3{color:var(--txt);margin-bottom:7px}.empty p{font-size:13px}
-footer{text-align:center;color:#746780;font-size:11px;padding:25px}
-.modal{display:none;position:fixed;inset:0;z-index:10;background:#050309d0;align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(6px)}.modal.show{display:flex}.dialog{width:100%;max-width:470px;max-height:90vh;overflow:auto;padding:22px;border:1px solid #594071;border-radius:19px;background:#1b1425}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modalhead h2{font-size:20px}.close{border:0;background:none;color:var(--muted);font-size:25px}label{display:block;color:#c8b8d9;font-size:12px;font-weight:bold;margin:13px 0 7px}textarea.field{min-height:165px;resize:vertical;line-height:1.5}.modalactions{display:flex;gap:9px;margin-top:17px}.modalactions button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:bold}.cancel{background:#382d48;color:white}.save{background:linear-gradient(135deg,#a875f1,#7544c1);color:white}
-@media(max-width:560px){main{padding-top:22px}.hero{align-items:stretch;flex-direction:column}.hero .primary{width:100%}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:20px}.stat span{font-size:10px}.toolbar{flex-direction:column}.filter{max-width:none}.notes{grid-template-columns:1fr}.topbar{padding:12px 16px}}
-
-#appSplash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#0d0a14;transition:opacity .35s ease,visibility .35s ease}
-#appSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
-.splash-inner{text-align:center}
-.splash-logo{width:104px;height:104px;display:block;margin:0 auto 18px;filter:drop-shadow(0 0 24px #8c42ff88)}
-.splash-name{font-size:25px;font-weight:800;letter-spacing:-.7px}.splash-name span{color:#b98aff}
-.splash-caption{margin-top:8px;color:#a99bb8;font-size:12px;letter-spacing:1.4px}
-
-.calendar-wrap{margin:28px 0;padding:17px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(155deg,#241a31,#171220)}
-.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
-.calendar-head h2{font-size:18px}.cal-nav{display:flex;gap:7px}.cal-nav button,.add-event{border:1px solid var(--line);border-radius:9px;background:#2b2038;color:var(--txt);padding:9px 12px}
-.add-event{background:linear-gradient(135deg,#a875f1,#7544c1);border:0;font-weight:bold}
-.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.cal-weekday{text-align:center;color:var(--muted);font-size:11px;padding:7px 0}
-.cal-day{min-height:66px;padding:6px;border:1px solid #382a47;border-radius:9px;background:#17111f;color:var(--txt);text-align:left;overflow:hidden}
-.cal-day.dim{opacity:.35}.cal-day.today{border-color:#bd91ff;box-shadow:inset 0 0 0 1px #bd91ff}.cal-day strong{font-size:12px}.cal-dot{display:block;margin-top:5px;padding:3px 4px;border-radius:5px;background:#7040bb66;color:#e6d5ff;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.event-list{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}.event-list h3{font-size:14px;margin-bottom:9px}.event-row{padding:10px;margin:7px 0;border-radius:10px;background:#21182c;display:flex;justify-content:space-between;gap:8px;font-size:12px}.event-row small{display:block;color:var(--muted);margin-top:4px}.event-row button{border:0;background:none;color:#ffafc0}
-@media(max-width:560px){.calendar-wrap{padding:12px}.cal-day{min-height:54px;padding:4px}.cal-dot{font-size:8px;padding:2px}}
-
-/* Theme customization */
-:root{--topbar:#0d0a14ed;--glow:#38204f}
-body{background:radial-gradient(ellipse at 50% -20%,var(--glow) 0,transparent 48%),var(--bg)}
-.topbar{background:var(--topbar)}
-.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
-.theme-choice{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--txt);text-align:left}
-.theme-choice.active{outline:2px solid var(--light);border-color:var(--light)}
-.theme-swatch{width:24px;height:24px;border-radius:8px;border:1px solid #ffffff44;flex:none}
-.custom-colors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-.color-field{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--txt);font-size:12px}
-.color-field input{width:38px;height:32px;border:0;background:none;padding:0}
-</style></head>
+:root{color-scheme:dark;--bg:#0d0a14;--panel:#191322;--panel2:#241a31;--line:#392a49;--txt:#f7f2ff;--muted:#ad9fbc;--accent:#9560e8;--light:#c6a5ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#38204f 0,transparent 45%),var(--bg);color:var(--txt);font:15px Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:13px max(16px,calc((100% - 960px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:800}.brand span{color:var(--light)}.actions{display:flex;gap:8px}
+main{max-width:960px;margin:auto;padding:25px 16px 60px}.hero{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.eyebrow{color:var(--light);font-size:10px;letter-spacing:2px;font-weight:bold;margin-bottom:8px}h1{font-size:clamp(26px,5vw,36px);margin:0 0 8px}.muted{color:var(--muted);line-height:1.5}.primary,.secondary,.tab,.smallbtn,.iconbtn{border:1px solid var(--line);border-radius:11px;padding:11px 14px;background:var(--panel2);color:var(--txt)}.primary{background:var(--accent);border-color:var(--accent);color:white;font-weight:bold}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stat,.card,.calendar{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:9px;margin:18px 0 13px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--txt);outline:none}.toolbar input{flex:1;min-width:0}.toolbar select{max-width:160px}.tabs{display:flex;gap:8px;margin:12px 0 16px}.tab.active{background:var(--accent);color:white;border-color:var(--accent)}.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.note{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}.notehead{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin-bottom:10px}.tag{color:var(--light)}.note h3{margin:0 0 8px;overflow-wrap:anywhere}.note p{white-space:pre-wrap;overflow-wrap:anywhere;color:#c8bfd2;line-height:1.5;font-size:13px;max-height:110px;overflow:auto}.noteactions{display:flex;gap:7px;margin-top:12px}.noteactions button{flex:1;padding:8px 5px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:12px}.empty{text-align:center;padding:35px 10px;color:var(--muted);border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
+.calendar{margin:25px 0}.calhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.weekday{text-align:center;color:var(--muted);font-size:11px;padding:6px 0}.day{min-height:54px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--txt);text-align:left;padding:5px;overflow:hidden}.day.today{border-color:var(--light)}.day.dim{opacity:.35}.dot{display:block;background:var(--accent);border-radius:4px;padding:2px;margin-top:4px;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.upcoming{margin-top:14px}.event{display:flex;justify-content:space-between;gap:8px;background:var(--panel2);border-radius:9px;padding:10px;margin:6px 0;font-size:12px}.event small{display:block;color:var(--muted);margin-top:4px}
+.modal{display:none;position:fixed;inset:0;z-index:5;background:#000b;align-items:center;justify-content:center;padding:14px}.modal.show{display:flex}.dialog{width:min(100%,460px);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialog h2{margin:0;font-size:20px}.close{background:none;border:0;color:var(--muted);font-size:25px}.dialog label{display:block;margin:13px 0 6px;color:var(--muted);font-size:12px}.dialog textarea{min-height:140px;resize:vertical}.modalactions{display:flex;gap:8px;margin-top:16px}.modalactions button{flex:1}.themegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.themechoice{padding:11px;text-align:left;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--txt)}.colorrow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:12px}.colorrow input{width:42px;height:32px;border:0;background:none}
+@media(max-width:560px){.hero{align-items:stretch;flex-direction:column}.hero .primary{width:100%}.toolbar{flex-direction:column}.toolbar select{max-width:none}.notes{grid-template-columns:1fr}.day{min-height:46px;padding:3px}.calendar{padding:10px}}
+</style>
+</head>
 <body>
-<div id="appSplash" aria-label="QuickNote loading"><div class="splash-inner"><img class="splash-logo" src="./icons/quicknote.svg" alt=""><div class="splash-name">Quick<span>Note</span></div><div class="splash-caption">YOUR IDEAS, KEPT IN ONE PLACE</div></div></div>
-<header class="topbar"><div class="brand"><div class="mark">✦</div><div>Quick<span>Note</span></div></div><div style="display:flex;gap:8px"><button class="icon" onclick="openSettings()" aria-label="Settings">⚙</button><button class="icon" onclick="about()" aria-label="About">?</button></div></header>
+<header><div class="brand">✦ Quick<span>Note</span></div><div class="actions"><button class="iconbtn" id="settingsBtn" aria-label="Appearance settings">⚙</button><button class="iconbtn" id="aboutBtn" aria-label="About">?</button></div></header>
 <main>
-<section class="hero"><div><div class="eyebrow">YOUR PERSONAL WORKSPACE</div><h1>Make space for ideas.</h1><p class="sub">Keep your notes, scripts and thoughts together.</p></div><button class="primary" onclick="openEditor()">＋ Create new</button></section>
-<section class="stats"><div class="stat"><strong id="totalStat">0</strong><span>Total items</span></div><div class="stat"><strong id="notesStat">0</strong><span>Notes</span></div><div class="stat"><strong id="scriptsStat">0</strong><span>Scripts</span></div></section>
-<div class="toolbar"><div class="searchbox"><b>⌕</b><input class="search" id="search" type="search" placeholder="Search titles, text or categories..." oninput="render()"></div><select class="filter" id="categoryFilter" onchange="render()"><option value="">All categories</option><option>General</option><option>School</option><option>Teaching</option><option>Work</option><option>Personal</option><option>Other</option></select></div>
-<div class="tabs"><button class="tab active" id="notesTab" onclick="switchTab('note')">📝 My Notes</button><button class="tab" id="scriptsTab" onclick="switchTab('script')">📋 My Scripts</button></div>
-
-<section class="calendar-wrap" aria-label="Schedule calendar">
- <div class="calendar-head"><div><div class="eyebrow">PLAN YOUR DAYS</div><h2>🗓️ Schedule calendar</h2></div><button class="add-event" onclick="openEvent()">＋ Add event</button></div>
- <div class="calendar-head"><h3 id="calendarMonth"></h3><div class="cal-nav"><button onclick="moveMonth(-1)" aria-label="Previous month">‹</button><button onclick="moveMonth(1)" aria-label="Next month">›</button></div></div>
- <div class="calendar-grid" id="calendarGrid"></div>
- <div class="event-list"><h3>Upcoming schedule</h3><div id="upcomingEvents"></div></div>
-</section>
-<div class="listhead"><h2 id="listTitle">Your notes</h2><span class="count" id="count">0 notes</span></div><section class="notes" id="items"></section>
-</main><footer>QuickNote · Your ideas, kept in one place.</footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div class="modalhead"><h2 id="modalTitle">Create a note</h2><button class="close" onclick="closeEditor()" aria-label="Close">×</button></div>
-<label for="title">Title</label><input class="field" id="title" maxlength="100" placeholder="Give it a title...">
-<label for="category">Category</label><select class="field" id="category"><option>General</option><option>School</option><option>Teaching</option><option>Work</option><option>Personal</option><option>Other</option></select>
-<label for="content">Your text</label><textarea class="field" id="content" placeholder="Start writing..."></textarea>
-<div class="modalactions"><button class="cancel" onclick="closeEditor()">Cancel</button><button class="save" onclick="saveItem()">Save item</button></div></div></div>
-
-<div class="modal" id="settingsModal" role="dialog" aria-modal="true"><div class="dialog">
- <div class="modalhead"><h2>🎨 Appearance</h2><button class="close" onclick="closeSettings()" aria-label="Close">×</button></div>
- <p class="sub">Choose a preset or make your own colors.</p>
- <div class="theme-grid" id="themeChoices">
-  <button class="theme-choice" data-theme="purple" onclick="applyPreset('purple')"><span class="theme-swatch" style="background:#9560e8"></span>Purple night</button>
-  <button class="theme-choice" data-theme="blue" onclick="applyPreset('blue')"><span class="theme-swatch" style="background:#3988e8"></span>Ocean blue</button>
-  <button class="theme-choice" data-theme="green" onclick="applyPreset('green')"><span class="theme-swatch" style="background:#28a879"></span>Forest green</button>
-  <button class="theme-choice" data-theme="rose" onclick="applyPreset('rose')"><span class="theme-swatch" style="background:#e05b91"></span>Rose</button>
-  <button class="theme-choice" data-theme="amber" onclick="applyPreset('amber')"><span class="theme-swatch" style="background:#d99428"></span>Amber</button>
-  <button class="theme-choice" data-theme="mono" onclick="applyPreset('mono')"><span class="theme-swatch" style="background:#9ca3af"></span>Midnight gray</button>
- </div>
- <div class="custom-colors">
-  <label class="color-field">Accent color <input id="accentPicker" type="color" value="#9560e8" oninput="applyCustomColors()"></label>
-  <label class="color-field">Background <input id="backgroundPicker" type="color" value="#0d0a14" oninput="applyCustomColors()"></label>
- </div>
- <div class="modalactions"><button class="cancel" onclick="resetTheme()">Reset default</button><button class="save" onclick="closeSettings()">Done</button></div>
-</div></div>
-<div class="modal" id="eventModal" role="dialog" aria-modal="true"><div class="dialog">
- <div class="modalhead"><h2>Schedule an event</h2><button class="close" onclick="closeEvent()" aria-label="Close">×</button></div>
- <label for="eventTitle">Event title</label><input class="field" id="eventTitle" maxlength="100" placeholder="e.g. Study time">
- <label for="eventDate">Date</label><input class="field" id="eventDate" type="date">
- <label for="eventTime">Time</label><input class="field" id="eventTime" type="time">
- <label for="eventDetails">Details (optional)</label><textarea class="field" id="eventDetails" placeholder="Add a reminder or details..." style="min-height:90px"></textarea>
- <div class="modalactions"><button class="cancel" onclick="closeEvent()">Cancel</button><button class="save" onclick="saveEvent()">Save schedule</button></div>
-</div></div>
-
+<section class="hero"><div><div class="eyebrow">YOUR PERSONAL WORKSPACE</div><h1>Make space for ideas.</h1><p class="muted">Keep your notes, scripts and plans together.</p></div><button class="primary" id="newBtn">＋ Create new</button></section>
+<section class="stats"><div class="stat"><b id="totalStat">0</b><span>Total items</span></div><div class="stat"><b id="notesStat">0</b><span>Notes</span></div><div class="stat"><b id="scriptsStat">0</b><span>Scripts</span></div></section>
+<div class="toolbar"><input class="field" id="search" type="search" placeholder="Search your notes..."><select class="field" id="categoryFilter"><option value="">All categories</option><option>General</option><option>School</option><option>Teaching</option><option>Work</option><option>Personal</option><option>Other</option></select></div>
+<div class="tabs"><button class="tab active" id="notesTab">📝 My Notes</button><button class="tab" id="scriptsTab">📋 My Scripts</button></div>
+<section class="notes" id="items"><div class="empty">Loading your notes…</div></section>
+<section class="calendar"><div class="calhead"><div><div class="eyebrow">PLAN YOUR DAYS</div><h2 style="margin:0">🗓️ Schedule calendar</h2></div><button class="primary" id="addEventBtn">＋ Add event</button></div><div class="calhead"><b id="calendarMonth"></b><div><button class="secondary" id="prevMonth">‹</button> <button class="secondary" id="nextMonth">›</button></div></div><div class="calgrid" id="calendarGrid"></div><div class="upcoming"><b>Upcoming schedule</b><div id="upcomingEvents" class="muted" style="margin-top:8px">No upcoming events.</div></div></section>
+</main>
+<div class="modal" id="itemModal"><div class="dialog"><div class="dialoghead"><h2 id="itemModalTitle">Create item</h2><button class="close" data-close="itemModal">×</button></div><label for="itemTitle">Title</label><input class="field" id="itemTitle" maxlength="100" placeholder="Give it a title"><label for="itemCategory">Category</label><select class="field" id="itemCategory"><option>General</option><option>School</option><option>Teaching</option><option>Work</option><option>Personal</option><option>Other</option></select><label for="itemContent">Your text</label><textarea class="field" id="itemContent" placeholder="Start writing..."></textarea><div class="modalactions"><button class="secondary" data-close="itemModal">Cancel</button><button class="primary" id="saveItemBtn">Save item</button></div></div></div>
+<div class="modal" id="eventModal"><div class="dialog"><div class="dialoghead"><h2>Schedule an event</h2><button class="close" data-close="eventModal">×</button></div><label for="eventTitle">Event title</label><input class="field" id="eventTitle" maxlength="100" placeholder="e.g. Study time"><label for="eventDate">Date</label><input class="field" id="eventDate" type="date"><label for="eventTime">Time</label><input class="field" id="eventTime" type="time"><label for="eventDetails">Details (optional)</label><textarea class="field" id="eventDetails" placeholder="More details"></textarea><div class="modalactions"><button class="secondary" data-close="eventModal">Cancel</button><button class="primary" id="saveEventBtn">Save schedule</button></div></div></div>
+<div class="modal" id="settingsModal"><div class="dialog"><div class="dialoghead"><h2>🎨 Appearance</h2><button class="close" data-close="settingsModal">×</button></div><p class="muted" style="margin-top:8px">Choose a color theme.</p><div class="themegrid" id="themeGrid"><button class="themechoice" data-theme="purple">💜 Purple night</button><button class="themechoice" data-theme="blue">💙 Ocean blue</button><button class="themechoice" data-theme="green">💚 Forest green</button><button class="themechoice" data-theme="rose">🌸 Rose</button><button class="themechoice" data-theme="amber">🟠 Amber</button><button class="themechoice" data-theme="mono">⚪ Midnight gray</button></div><label class="colorrow">Accent color <input type="color" id="accentPicker" value="#9560e8"></label><label class="colorrow">Background <input type="color" id="bgPicker" value="#0d0a14"></label><div class="modalactions"><button class="secondary" id="resetThemeBtn">Reset default</button><button class="primary" data-close="settingsModal">Done</button></div></div></div>
 <script>
-// Fail-safe: never leave the startup logo covering the app if another script error occurs.
-window.setTimeout(()=>{const splash=document.getElementById("appSplash");if(splash)splash.classList.add("hide")},1800);
-window.addEventListener("error",()=>{const splash=document.getElementById("appSplash");if(splash)splash.classList.add("hide")});
-let items=[];
-try{items=JSON.parse(localStorage.getItem("quicknote_items")||"[]");if(!Array.isArray(items))items=[]}catch(e){items=[]}
-let currentType="note",editingId=null;
-function store(){localStorage.setItem("quicknote_items",JSON.stringify(items))}
-function switchTab(type){currentType=type;notesTab.classList.toggle("active",type==="note");scriptsTab.classList.toggle("active",type==="script");listTitle.textContent=type==="note"?"Your notes":"Your scripts";render()}
-function openEditor(id=null){editingId=id;const old=items.find(x=>String(x.id)===String(id));modalTitle.textContent=old?"Edit item":currentType==="note"?"Create a note":"Create a script";title.value=old?old.title||"":"";content.value=old?old.content||"":"";category.value=old?old.category||"General":"General";modal.classList.add("show");setTimeout(()=>title.focus(),50)}
-function closeEditor(){modal.classList.remove("show");editingId=null}
-function saveItem(){const t=title.value.trim(),c=content.value.trim(),cat=category.value;if(!t||!c){alert("Please enter a title and some text.");return}if(editingId!==null){const x=items.find(x=>String(x.id)===String(editingId));if(x){x.title=t;x.content=c;x.category=cat;x.date=new Date().toLocaleDateString()}}else items.unshift({id:Date.now(),type:currentType,title:t,content:c,category:cat,date:new Date().toLocaleDateString()});store();closeEditor();render()}
-function copyItem(id){const x=items.find(x=>String(x.id)===String(id));if(!x)return;const s=x.title+"\n\n"+x.content;if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(s).then(()=>alert("Copied successfully!")).catch(()=>fallbackCopy(s));else fallbackCopy(s)}
-function fallbackCopy(s){const a=document.createElement("textarea");a.value=s;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{alert(document.execCommand("copy")?"Copied successfully!":"Copy failed. Please select the text manually.")}catch(e){alert("Copy failed. Please select the text manually.")}a.remove()}
-function deleteItem(id){if(!confirm("Delete this item? This cannot be undone."))return;items=items.filter(x=>String(x.id)!==String(id));store();render()}
-function about(){alert("QuickNote\nYour personal space for notes and scripts.\n\nYour items are stored on this device in your browser.")}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
-function render(){const q=search.value.toLowerCase().trim(),cat=categoryFilter.value;const filtered=items.filter(x=>x.type===currentType&&(!cat||x.category===cat)&&(String(x.title||"")+" "+String(x.content||"")+" "+String(x.category||"")).toLowerCase().includes(q));totalStat.textContent=items.length;notesStat.textContent=items.filter(x=>x.type==="note").length;scriptsStat.textContent=items.filter(x=>x.type==="script").length;count.textContent=filtered.length+(currentType==="note"?" notes":" scripts");if(!filtered.length){itemsEl.innerHTML=`<div class="empty"><div class="emoji">${currentType==="note"?"📝":"📋"}</div><h3>${q||cat?"No matching items":"Nothing here yet"}</h3><p>${q||cat?"Try another search or category.":"Create your first "+currentType+" and it will appear here."}</p></div>`;return}itemsEl.innerHTML=filtered.map(x=>`<article class="note"><div class="notehead"><span class="tag">${esc(x.category||"General")}</span><span class="count">${esc(x.date||"")}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.content)}</p><div class="buttons"><button onclick="copyItem('${esc(x.id)}')">▢ Copy</button><button onclick="openEditor('${esc(x.id)}')">✎ Edit</button><button class="del" aria-label="Delete" onclick="deleteItem('${esc(x.id)}')">×</button></div></article>`).join("")}
-
-let events=[];try{events=JSON.parse(localStorage.getItem("quicknote_events")||"[]");if(!Array.isArray(events))events=[]}catch(e){events=[]}
-let calendarCursor=new Date();calendarCursor.setDate(1);
-function saveEvents(){localStorage.setItem("quicknote_events",JSON.stringify(events))}
-function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function moveMonth(n){calendarCursor.setMonth(calendarCursor.getMonth()+n);renderCalendar()}
-function openEvent(date=""){eventTitle.value="";eventDate.value=date||dateKey(new Date());eventTime.value="";eventDetails.value="";eventModal.classList.add("show");setTimeout(()=>eventTitle.focus(),50)}
-function closeEvent(){eventModal.classList.remove("show")}
-function saveEvent(){const titleText=eventTitle.value.trim(),date=eventDate.value;if(!titleText||!date){alert("Please enter an event title and date.");return}events.push({id:Date.now(),title:titleText,date,time:eventTime.value,details:eventDetails.value.trim()});events.sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));saveEvents();closeEvent();renderCalendar()}
-function removeEvent(id){if(!confirm("Delete this scheduled event?"))return;events=events.filter(e=>String(e.id)!==String(id));saveEvents();renderCalendar()}
-function renderCalendar(){
- const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7;
- calendarMonth.textContent=first.toLocaleDateString(undefined,{month:"long",year:"numeric"});
- const grid=document.getElementById("calendarGrid");const names=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
- grid.innerHTML=names.map(n=>'<div class="cal-weekday">'+n+'</div>').join("");
- const today=dateKey(new Date()),total=Math.ceil((start+new Date(y,m+1,0).getDate())/7)*7;
- for(let i=0;i<total;i++){const day=new Date(y,m,1-start+i),key=dateKey(day),list=events.filter(e=>e.date===key);const cls=(day.getMonth()!==m?" dim":"")+(key===today?" today":"");grid.innerHTML+='<button class="cal-day'+cls+'" onclick="openEvent(\''+key+'\')"><strong>'+day.getDate()+'</strong>'+list.slice(0,2).map(e=>'<span class="cal-dot">'+esc(e.title)+'</span>').join("")+'</button>'}
- const upcoming=events.filter(e=>e.date>=today).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||""))).slice(0,8);
- upcomingEvents.innerHTML=upcoming.length?upcoming.map(e=>'<div class="event-row"><div><b>'+esc(e.title)+'</b><small>'+esc(e.date)+(e.time?' · '+esc(e.time):'')+(e.details?' · '+esc(e.details):'')+'</small></div><button onclick="removeEvent(\''+esc(e.id)+'\')" aria-label="Delete event">×</button></div>').join(""):'<p class="sub">No upcoming events. Add one to plan your day.</p>';
-}
-eventModal.addEventListener("click",e=>{if(e.target===eventModal)closeEvent()});
-
-const themePresets={
- purple:{accent:"#9560e8",light:"#c6a5ff",bg:"#0d0a14",panel:"#191322",panel2:"#241a31",line:"#392a49",txt:"#f7f2ff",muted:"#ad9fbc",glow:"#38204f"},
- blue:{accent:"#3988e8",light:"#9bcaff",bg:"#08111d",panel:"#111e2d",panel2:"#192b40",line:"#29435e",txt:"#f2f7ff",muted:"#9eafc4",glow:"#163d68"},
- green:{accent:"#28a879",light:"#8ce2c0",bg:"#081510",panel:"#11241c",panel2:"#193629",line:"#2b5140",txt:"#f0fff7",muted:"#a1c4b0",glow:"#174b35"},
- rose:{accent:"#e05b91",light:"#ffadd0",bg:"#180b13",panel:"#281522",panel2:"#3a1c30",line:"#60304b",txt:"#fff4f8",muted:"#c9a3b5",glow:"#602343"},
- amber:{accent:"#d99428",light:"#ffd18a",bg:"#171108",panel:"#261d10",panel2:"#392a15",line:"#5a4524",txt:"#fff9ed",muted:"#c8b48f",glow:"#594018"},
- mono:{accent:"#9ca3af",light:"#e5e7eb",bg:"#0b0d10",panel:"#171a1f",panel2:"#22262d",line:"#3a404a",txt:"#f5f6f8",muted:"#a5abb5",glow:"#303744"}
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const safeRead=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||"null");return value===null?fallback:value}catch(_){return fallback}};
+const safeWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch(_){alert("Unable to save. Your device storage may be full.")}};
+let items=safeRead("quicknote_items",[]);if(!Array.isArray(items))items=[];
+let events=safeRead("quicknote_events",[]);if(!Array.isArray(events))events=[];
+let activeType="note",editingId=null,month=new Date();month.setDate(1);
+const presets={
+purple:{accent:"#9560e8",light:"#c6a5ff",bg:"#0d0a14",panel:"#191322",panel2:"#241a31",line:"#392a49",txt:"#f7f2ff",muted:"#ad9fbc"},
+blue:{accent:"#3988e8",light:"#9bcaff",bg:"#08111d",panel:"#111e2d",panel2:"#192b40",line:"#29435e",txt:"#f2f7ff",muted:"#9eafc4"},
+green:{accent:"#28a879",light:"#8ce2c0",bg:"#081510",panel:"#11241c",panel2:"#193629",line:"#2b5140",txt:"#f0fff7",muted:"#a1c4b0"},
+rose:{accent:"#e05b91",light:"#ffadd0",bg:"#180b13",panel:"#281522",panel2:"#3a1c30",line:"#60304b",txt:"#fff4f8",muted:"#c9a3b5"},
+amber:{accent:"#d99428",light:"#ffd18a",bg:"#171108",panel:"#261d10",panel2:"#392a15",line:"#5a4524",txt:"#fff9ed",muted:"#c8b48f"},
+mono:{accent:"#9ca3af",light:"#e5e7eb",bg:"#0b0d10",panel:"#171a1f",panel2:"#22262d",line:"#3a404a",txt:"#f5f6f8",muted:"#a5abb5"}
 };
-function setTheme(t){const root=document.documentElement;for(const [k,v] of Object.entries(t))root.style.setProperty("--"+k,v);root.style.setProperty("--topbar",t.bg+"ed");}
-function applyPreset(name){const t=themePresets[name];if(!t)return;setTheme(t);localStorage.setItem("quicknote_theme",JSON.stringify({preset:name,colors:t}));accentPicker.value=t.accent;backgroundPicker.value=t.bg;updateThemeSelection(name)}
-function applyCustomColors(){const accent=accentPicker.value,bg=backgroundPicker.value;const t={...themePresets.purple,accent,light:accent,bg,glow:accent};setTheme(t);localStorage.setItem("quicknote_theme",JSON.stringify({preset:"custom",colors:t}));updateThemeSelection("custom")}
-function updateThemeSelection(name){document.querySelectorAll(".theme-choice").forEach(b=>b.classList.toggle("active",b.dataset.theme===name))}
-function resetTheme(){applyPreset("purple")}
-function openSettings(){settingsModal.classList.add("show")}
-function closeSettings(){settingsModal.classList.remove("show")}
-function loadTheme(){try{const saved=JSON.parse(localStorage.getItem("quicknote_theme")||"null");if(saved&&saved.colors){setTheme(saved.colors);accentPicker.value=saved.colors.accent||"#9560e8";backgroundPicker.value=saved.colors.bg||"#0d0a14";updateThemeSelection(saved.preset||"custom")}else applyPreset("purple")}catch(e){applyPreset("purple")}}
-settingsModal.addEventListener("click",e=>{if(e.target===settingsModal)closeSettings()});
-
-const itemsEl=document.getElementById("items");
-modal.addEventListener("click",e=>{if(e.target===modal)closeEditor()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEditor()});render();renderCalendar();loadTheme();
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js", { updateViaCache: "none" })
-      .catch(err => console.warn("QuickNote offline setup unavailable:", err));
-  });
-}
-window.addEventListener("load", () => {
-  const splash = document.getElementById("appSplash");
-  if (splash) setTimeout(() => splash.classList.add("hide"), 650);
-});
-</script></body></html>
+function setTheme(t){Object.keys(t).forEach(k=>document.documentElement.style.setProperty("--"+k,t[k]));}
+function applyTheme(name){const t=presets[name]||presets.purple;setTheme(t);safeWrite("quicknote_theme",{preset:name,colors:t});$("accentPicker").value=t.accent;$("bgPicker").value=t.bg;}
+function loadTheme(){const saved=safeRead("quicknote_theme",null);if(saved&&saved.colors){setTheme(saved.colors);$("accentPicker").value=saved.colors.accent||"#9560e8";$("bgPicker").value=saved.colors.bg||"#0d0a14"}else applyTheme("purple");}
+function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){const query=$("search").value.toLowerCase().trim(),category=$("categoryFilter").value;const filtered=items.filter(x=>x&&x.type===activeType&&(!category||x.category===category)&&(String(x.title||"")+" "+String(x.content||"")+" "+String(x.category||"")).toLowerCase().includes(query));$("totalStat").textContent=items.length;$("notesStat").textContent=items.filter(x=>x.type==="note").length;$("scriptsStat").textContent=items.filter(x=>x.type==="script").length;$("notesTab").classList.toggle("active",activeType==="note");$("scriptsTab").classList.toggle("active",activeType==="script");if(!filtered.length){$("items").innerHTML='<div class="empty">'+(query||category?"No matching items.":"Nothing here yet. Create your first "+(activeType==="note"?"note":"script")+".")+'</div>';return;}$("items").innerHTML=filtered.map(x=>'<article class="note"><div class="notehead"><span class="tag">'+esc(x.category||"General")+'</span><span>'+esc(x.date||"")+'</span></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.content)+'</p><div class="noteactions"><button data-action="copy" data-id="'+esc(x.id)+'">Copy</button><button data-action="edit" data-id="'+esc(x.id)+'">Edit</button><button data-action="delete" data-id="'+esc(x.id)+'">Delete</button></div></article>').join("");}
+function openItem(id){editingId=id==null?null:id;const old=items.find(x=>String(x.id)===String(id));$("itemModalTitle").textContent=old?"Edit item":activeType==="note"?"Create a note":"Create a script";$("itemTitle").value=old?old.title||"":"";$("itemContent").value=old?old.content||"":"";$("itemCategory").value=old?old.category||"General":"General";$("itemModal").classList.add("show");}
+function saveItem(){const title=$("itemTitle").value.trim(),content=$("itemContent").value.trim();if(!title||!content){alert("Please enter a title and some text.");return;}if(editingId!==null){const old=items.find(x=>String(x.id)===String(editingId));if(old){old.title=title;old.content=content;old.category=$("itemCategory").value;old.date=new Date().toLocaleDateString();}}else items.unshift({id:Date.now(),type:activeType,title,content,category:$("itemCategory").value,date:new Date().toLocaleDateString()});safeWrite("quicknote_items",items);$("itemModal").classList.remove("show");render();}
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function renderCalendar(){const y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,total=Math.ceil((offset+new Date(y,m+1,0).getDate())/7)*7;$("calendarMonth").textContent=first.toLocaleDateString(undefined,{month:"long",year:"numeric"});const names=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];let out=names.map(n=>'<div class="weekday">'+n+'</div>').join("");const today=dateKey(new Date());for(let i=0;i<total;i++){const d=new Date(y,m,1-offset+i),key=dateKey(d),matches=events.filter(e=>e.date===key);out+='<button class="day'+(d.getMonth()!==m?" dim":"")+(key===today?" today":"")+'" data-date="'+key+'">'+d.getDate()+matches.slice(0,1).map(e=>'<span class="dot">'+esc(e.title)+'</span>').join("")+'</button>';}$("calendarGrid").innerHTML=out;const upcoming=events.filter(e=>e.date>=today).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||""))).slice(0,8);$("upcomingEvents").innerHTML=upcoming.length?upcoming.map(e=>'<div class="event"><div><b>'+esc(e.title)+'</b><small>'+esc(e.date)+(e.time?" · "+esc(e.time):"")+(e.details?" · "+esc(e.details):"")+'</small></div><button class="smallbtn" data-remove-event="'+esc(e.id)+'">×</button></div>').join(""):"No upcoming events.";}
+function openEvent(date){$("eventTitle").value="";$("eventDate").value=date||dateKey(new Date());$("eventTime").value="";$("eventDetails").value="";$("eventModal").classList.add("show");}
+function saveEvent(){const title=$("eventTitle").value.trim(),date=$("eventDate").value;if(!title||!date){alert("Please enter an event title and date.");return;}events.push({id:Date.now(),title,date,time:$("eventTime").value,details:$("eventDetails").value.trim()});events.sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));safeWrite("quicknote_events",events);$("eventModal").classList.remove("show");renderCalendar();}
+$("newBtn").addEventListener("click",()=>openItem(null));$("saveItemBtn").addEventListener("click",saveItem);$("notesTab").addEventListener("click",()=>{activeType="note";render()});$("scriptsTab").addEventListener("click",()=>{activeType="script";render()});$("search").addEventListener("input",render);$("categoryFilter").addEventListener("change",render);
+$("items").addEventListener("click",async e=>{const b=e.target.closest("button[data-action]");if(!b)return;const id=b.dataset.id,x=items.find(n=>String(n.id)===String(id));if(!x)return;if(b.dataset.action==="edit")openItem(id);if(b.dataset.action==="delete"&&confirm("Delete this item?")){items=items.filter(n=>String(n.id)!==String(id));safeWrite("quicknote_items",items);render();}if(b.dataset.action==="copy"){try{await navigator.clipboard.writeText(x.title+"\n\n"+x.content);alert("Copied!");}catch(_){alert("Copy is unavailable in this browser.");}}});
+$("addEventBtn").addEventListener("click",()=>openEvent());$("saveEventBtn").addEventListener("click",saveEvent);$("prevMonth").addEventListener("click",()=>{month.setMonth(month.getMonth()-1);renderCalendar()});$("nextMonth").addEventListener("click",()=>{month.setMonth(month.getMonth()+1);renderCalendar()});$("calendarGrid").addEventListener("click",e=>{const b=e.target.closest("button[data-date]");if(b)openEvent(b.dataset.date)});$("upcomingEvents").addEventListener("click",e=>{const b=e.target.closest("[data-remove-event]");if(b&&confirm("Delete this event?")){events=events.filter(x=>String(x.id)!==b.dataset.removeEvent);safeWrite("quicknote_events",events);renderCalendar();}});
+$("settingsBtn").addEventListener("click",()=>$("settingsModal").classList.add("show"));$("aboutBtn").addEventListener("click",()=>alert("QuickNote\nYour notes and schedules are stored on this device."));$("themeGrid").addEventListener("click",e=>{const b=e.target.closest("[data-theme]");if(b)applyTheme(b.dataset.theme)});$("accentPicker").addEventListener("input",()=>{const saved=safeRead("quicknote_theme",null),t={...(saved&&saved.colors?saved.colors:presets.purple),accent:$("accentPicker").value,light:$("accentPicker").value};setTheme(t);safeWrite("quicknote_theme",{preset:"custom",colors:t});});$("bgPicker").addEventListener("input",()=>{const saved=safeRead("quicknote_theme",null),t={...(saved&&saved.colors?saved.colors:presets.purple),bg:$("bgPicker").value};setTheme(t);safeWrite("quicknote_theme",{preset:"custom",colors:t});});$("resetThemeBtn").addEventListener("click",()=>applyTheme("purple"));
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.close).classList.remove("show")));document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")}));document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.show").forEach(m=>m.classList.remove("show"));});
+loadTheme();render();renderCalendar();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(e=>console.warn("Offline mode unavailable",e)));}
+})();
+</script>
+</body>
+</html>
