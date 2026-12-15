@@ -35,6 +35,17 @@ footer{text-align:center;color:#746780;font-size:11px;padding:25px}
 .splash-logo{width:104px;height:104px;display:block;margin:0 auto 18px;filter:drop-shadow(0 0 24px #8c42ff88)}
 .splash-name{font-size:25px;font-weight:800;letter-spacing:-.7px}.splash-name span{color:#b98aff}
 .splash-caption{margin-top:8px;color:#a99bb8;font-size:12px;letter-spacing:1.4px}
+
+.calendar-wrap{margin:28px 0;padding:17px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(155deg,#241a31,#171220)}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.calendar-head h2{font-size:18px}.cal-nav{display:flex;gap:7px}.cal-nav button,.add-event{border:1px solid var(--line);border-radius:9px;background:#2b2038;color:var(--txt);padding:9px 12px}
+.add-event{background:linear-gradient(135deg,#a875f1,#7544c1);border:0;font-weight:bold}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal-weekday{text-align:center;color:var(--muted);font-size:11px;padding:7px 0}
+.cal-day{min-height:66px;padding:6px;border:1px solid #382a47;border-radius:9px;background:#17111f;color:var(--txt);text-align:left;overflow:hidden}
+.cal-day.dim{opacity:.35}.cal-day.today{border-color:#bd91ff;box-shadow:inset 0 0 0 1px #bd91ff}.cal-day strong{font-size:12px}.cal-dot{display:block;margin-top:5px;padding:3px 4px;border-radius:5px;background:#7040bb66;color:#e6d5ff;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.event-list{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}.event-list h3{font-size:14px;margin-bottom:9px}.event-row{padding:10px;margin:7px 0;border-radius:10px;background:#21182c;display:flex;justify-content:space-between;gap:8px;font-size:12px}.event-row small{display:block;color:var(--muted);margin-top:4px}.event-row button{border:0;background:none;color:#ffafc0}
+@media(max-width:560px){.calendar-wrap{padding:12px}.cal-day{min-height:54px;padding:4px}.cal-dot{font-size:8px;padding:2px}}
 </style></head>
 <body>
 <div id="appSplash" aria-label="QuickNote loading"><div class="splash-inner"><img class="splash-logo" src="./icons/quicknote.svg" alt=""><div class="splash-name">Quick<span>Note</span></div><div class="splash-caption">YOUR IDEAS, KEPT IN ONE PLACE</div></div></div>
@@ -44,6 +55,13 @@ footer{text-align:center;color:#746780;font-size:11px;padding:25px}
 <section class="stats"><div class="stat"><strong id="totalStat">0</strong><span>Total items</span></div><div class="stat"><strong id="notesStat">0</strong><span>Notes</span></div><div class="stat"><strong id="scriptsStat">0</strong><span>Scripts</span></div></section>
 <div class="toolbar"><div class="searchbox"><b>⌕</b><input class="search" id="search" type="search" placeholder="Search titles, text or categories..." oninput="render()"></div><select class="filter" id="categoryFilter" onchange="render()"><option value="">All categories</option><option>General</option><option>School</option><option>Teaching</option><option>Work</option><option>Personal</option><option>Other</option></select></div>
 <div class="tabs"><button class="tab active" id="notesTab" onclick="switchTab('note')">📝 My Notes</button><button class="tab" id="scriptsTab" onclick="switchTab('script')">📋 My Scripts</button></div>
+
+<section class="calendar-wrap" aria-label="Schedule calendar">
+ <div class="calendar-head"><div><div class="eyebrow">PLAN YOUR DAYS</div><h2>🗓️ Schedule calendar</h2></div><button class="add-event" onclick="openEvent()">＋ Add event</button></div>
+ <div class="calendar-head"><h3 id="calendarMonth"></h3><div class="cal-nav"><button onclick="moveMonth(-1)" aria-label="Previous month">‹</button><button onclick="moveMonth(1)" aria-label="Next month">›</button></div></div>
+ <div class="calendar-grid" id="calendarGrid"></div>
+ <div class="event-list"><h3>Upcoming schedule</h3><div id="upcomingEvents"></div></div>
+</section>
 <div class="listhead"><h2 id="listTitle">Your notes</h2><span class="count" id="count">0 notes</span></div><section class="notes" id="items"></section>
 </main><footer>QuickNote · Your ideas, kept in one place.</footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div class="modalhead"><h2 id="modalTitle">Create a note</h2><button class="close" onclick="closeEditor()" aria-label="Close">×</button></div>
@@ -65,7 +83,28 @@ function deleteItem(id){if(!confirm("Delete this item? This cannot be undone."))
 function about(){alert("QuickNote\nYour personal space for notes and scripts.\n\nYour items are stored on this device in your browser.")}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function render(){const q=search.value.toLowerCase().trim(),cat=categoryFilter.value;const filtered=items.filter(x=>x.type===currentType&&(!cat||x.category===cat)&&(String(x.title||"")+" "+String(x.content||"")+" "+String(x.category||"")).toLowerCase().includes(q));totalStat.textContent=items.length;notesStat.textContent=items.filter(x=>x.type==="note").length;scriptsStat.textContent=items.filter(x=>x.type==="script").length;count.textContent=filtered.length+(currentType==="note"?" notes":" scripts");if(!filtered.length){itemsEl.innerHTML=`<div class="empty"><div class="emoji">${currentType==="note"?"📝":"📋"}</div><h3>${q||cat?"No matching items":"Nothing here yet"}</h3><p>${q||cat?"Try another search or category.":"Create your first "+currentType+" and it will appear here."}</p></div>`;return}itemsEl.innerHTML=filtered.map(x=>`<article class="note"><div class="notehead"><span class="tag">${esc(x.category||"General")}</span><span class="count">${esc(x.date||"")}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.content)}</p><div class="buttons"><button onclick="copyItem('${esc(x.id)}')">▢ Copy</button><button onclick="openEditor('${esc(x.id)}')">✎ Edit</button><button class="del" aria-label="Delete" onclick="deleteItem('${esc(x.id)}')">×</button></div></article>`).join("")}
-const itemsEl=document.getElementById("items");
+
+let events=[];try{events=JSON.parse(localStorage.getItem("quicknote_events")||"[]");if(!Array.isArray(events))events=[]}catch(e){events=[]}
+let calendarCursor=new Date();calendarCursor.setDate(1);
+function saveEvents(){localStorage.setItem("quicknote_events",JSON.stringify(events))}
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function moveMonth(n){calendarCursor.setMonth(calendarCursor.getMonth()+n);renderCalendar()}
+function openEvent(date=""){eventTitle.value="";eventDate.value=date||dateKey(new Date());eventTime.value="";eventDetails.value="";eventModal.classList.add("show");setTimeout(()=>eventTitle.focus(),50)}
+function closeEvent(){eventModal.classList.remove("show")}
+function saveEvent(){const titleText=eventTitle.value.trim(),date=eventDate.value;if(!titleText||!date){alert("Please enter an event title and date.");return}events.push({id:Date.now(),title:titleText,date,time:eventTime.value,details:eventDetails.value.trim()});events.sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));saveEvents();closeEvent();renderCalendar()}
+function removeEvent(id){if(!confirm("Delete this scheduled event?"))return;events=events.filter(e=>String(e.id)!==String(id));saveEvents();renderCalendar()}
+function renderCalendar(){
+ const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7;
+ calendarMonth.textContent=first.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+ const grid=document.getElementById("calendarGrid");const names=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+ grid.innerHTML=names.map(n=>'<div class="cal-weekday">'+n+'</div>').join("");
+ const today=dateKey(new Date()),total=Math.ceil((start+new Date(y,m+1,0).getDate())/7)*7;
+ for(let i=0;i<total;i++){const day=new Date(y,m,1-start+i),key=dateKey(day),list=events.filter(e=>e.date===key);const cls=(day.getMonth()!==m?" dim":"")+(key===today?" today":"");grid.innerHTML+='<button class="cal-day'+cls+'" onclick="openEvent(\''+key+'\')"><strong>'+day.getDate()+'</strong>'+list.slice(0,2).map(e=>'<span class="cal-dot">'+esc(e.title)+'</span>').join("")+'</button>'}
+ const upcoming=events.filter(e=>e.date>=today).sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||""))).slice(0,8);
+ upcomingEvents.innerHTML=upcoming.length?upcoming.map(e=>'<div class="event-row"><div><b>'+esc(e.title)+'</b><small>'+esc(e.date)+(e.time?' · '+esc(e.time):'')+(e.details?' · '+esc(e.details):'')+'</small></div><button onclick="removeEvent(\''+esc(e.id)+'\')" aria-label="Delete event">×</button></div>').join(""):'<p class="sub">No upcoming events. Add one to plan your day.</p>';
+}
+eventModal.addEventListener("click",e=>{if(e.target===eventModal)closeEvent()});
+\nconst itemsEl=document.getElementById("items");
 modal.addEventListener("click",e=>{if(e.target===modal)closeEditor()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEditor()});render();
 
 if ("serviceWorker" in navigator) {
