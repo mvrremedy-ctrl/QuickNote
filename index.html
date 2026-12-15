@@ -1,59 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100d19">
-<meta name="description" content="QuickNote - notes, scripts and study tools in one place.">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d0a14">
 <title>QuickNote</title>
 <style>
-:root{color-scheme:dark;--bg:#100d19;--panel:#1d1728;--line:#382d48;--purple:#8652d0;--text:#f5f3ff;--muted:#aaa0b8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif;min-height:100vh}
-header{padding:18px max(18px,calc((100vw - 900px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#100d19ed;backdrop-filter:blur(12px);z-index:2}
-.logo{font-size:23px;font-weight:800;color:#c4a5ff}.logo span{color:white}.status{font-size:12px;color:#b9a8d1}
-main{max-width:900px;margin:auto;padding:26px 18px 90px}.intro{margin-bottom:24px}.intro h1{font-size:28px;margin:0 0 7px}.intro p{color:var(--muted);margin:0}
-.tabs{display:flex;gap:9px;margin:22px 0 16px}.tab,.btn{border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:#211a2d;color:#d9c9ed;font-weight:650;cursor:pointer}.tab.active,.btn.primary{background:var(--purple);border-color:var(--purple);color:white}
-.search{width:100%;padding:14px;border-radius:12px;background:#1c1726;border:1px solid var(--line);color:white;font-size:15px;outline:none;margin-bottom:16px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.count{color:var(--muted);font-size:13px}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px}.item{background:var(--panel);border:1px solid #342842;border-radius:15px;padding:17px;min-width:0}.item h3{margin:0 0 9px;font-size:17px;overflow-wrap:anywhere}.item p{color:#b8aec5;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:130px;overflow:hidden}.meta{font-size:11px;color:#927eaa;margin-top:12px}.actions{display:flex;gap:8px;margin-top:14px}.actions button{flex:1;padding:9px 6px;border:0;border-radius:8px;background:#30243e;color:#e0d2f2;cursor:pointer}.actions .danger{background:#48232e;color:#ffb6c3}.empty{grid-column:1/-1;text-align:center;padding:55px 15px;color:#9b8eaa}.empty strong{display:block;font-size:20px;color:#ddd2eb;margin:10px}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.dialog{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:#211a2d;border:1px solid #49365f;border-radius:18px;padding:21px}.dialog h2{margin:0 0 16px}.dialog label{display:block;color:#c4b5d8;font-size:13px;margin:13px 0 7px}.dialog input,.dialog textarea,.dialog select{width:100%;padding:12px;background:#130f1b;border:1px solid #49365f;border-radius:9px;color:white;font:inherit}.dialog textarea{min-height:170px;resize:vertical}.dialog-actions{display:flex;gap:10px;margin-top:17px}.dialog-actions button{flex:1}.footer{text-align:center;color:#766b83;padding:22px;font-size:12px}
-@media(max-width:480px){.intro h1{font-size:24px}.items{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-direction:column}}
-</style>
-</head>
+:root{--bg:#0d0a14;--panel:#191322;--panel2:#241a31;--line:#392a49;--txt:#f7f2ff;--muted:#ad9fbc;--purple:#9560e8;--light:#c6a5ff}
+*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#38204f 0,transparent 48%),var(--bg);color:var(--txt);font-family:Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px max(18px,calc((100% - 1000px)/2));background:#0d0a14ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800}.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#c6a5ff,#7040bb)}.brand span{color:var(--light)}
+.icon{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--txt)}
+main{max-width:1000px;margin:auto;padding:30px 18px 70px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 24px}.eyebrow{color:var(--light);font-size:10px;font-weight:bold;letter-spacing:2px;margin-bottom:9px}h1{font-size:clamp(27px,5vw,38px);letter-spacing:-1px;margin-bottom:8px}.sub{color:var(--muted);font-size:14px;line-height:1.5}
+.primary{border:0;border-radius:12px;padding:13px 17px;background:linear-gradient(135deg,#a875f1,#7544c1);color:white;font-weight:bold;box-shadow:0 8px 22px #7544c144}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:22px}.stat{padding:15px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#241a31,#15101d)}.stat strong{display:block;font-size:23px;margin-bottom:4px}.stat span{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;margin-bottom:15px}.searchbox{position:relative;flex:1}.searchbox b{position:absolute;left:13px;top:12px;color:var(--muted);font-size:18px}.search,.filter,.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--txt);outline:none}.search{padding-left:39px}.filter{max-width:150px}.search:focus,.field:focus,.filter:focus{border-color:var(--light);box-shadow:0 0 0 3px #9560e822}
+.tabs{display:flex;gap:8px;margin-bottom:17px}.tab{padding:10px 15px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--muted);font-weight:bold;font-size:13px}.tab.active{background:#7544c1;color:white;border-color:#a875f1}
+.listhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px}.listhead h2{font-size:16px}.count{font-size:12px;color:var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:13px}.note{padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,#241a31,#171220);min-width:0;box-shadow:0 8px 24px #0002}.notehead{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}.tag{padding:5px 9px;border-radius:20px;background:#7040bb40;color:#d7c0ff;font-size:10px;font-weight:bold}.note h3{font-size:16px;line-height:1.4;margin-bottom:8px;overflow-wrap:anywhere}.note p{color:#b9aec7;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;min-height:82px}.meta{color:#8f809f;font-size:11px;margin-top:13px}.buttons{display:flex;gap:7px;margin-top:14px}.buttons button{flex:1;padding:9px 6px;border:1px solid #40304f;border-radius:9px;background:#2b2038;color:#e3d3fa;font-size:12px}.buttons .del{flex:0 0 38px;background:#3a202c;color:#ffafc0}
+.empty{grid-column:1/-1;text-align:center;padding:52px 15px;border:1px dashed #49365f;border-radius:16px;color:var(--muted)}.empty .emoji{font-size:35px;margin-bottom:10px}.empty h3{color:var(--txt);margin-bottom:7px}.empty p{font-size:13px}
+footer{text-align:center;color:#746780;font-size:11px;padding:25px}
+.modal{display:none;position:fixed;inset:0;z-index:10;background:#050309d0;align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(6px)}.modal.show{display:flex}.dialog{width:100%;max-width:470px;max-height:90vh;overflow:auto;padding:22px;border:1px solid #594071;border-radius:19px;background:#1b1425}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modalhead h2{font-size:20px}.close{border:0;background:none;color:var(--muted);font-size:25px}label{display:block;color:#c8b8d9;font-size:12px;font-weight:bold;margin:13px 0 7px}textarea.field{min-height:165px;resize:vertical;line-height:1.5}.modalactions{display:flex;gap:9px;margin-top:17px}.modalactions button{flex:1;padding:12px;border:0;border-radius:10px;font-weight:bold}.cancel{background:#382d48;color:white}.save{background:linear-gradient(135deg,#a875f1,#7544c1);color:white}
+@media(max-width:560px){main{padding-top:22px}.hero{align-items:stretch;flex-direction:column}.hero .primary{width:100%}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:20px}.stat span{font-size:10px}.toolbar{flex-direction:column}.filter{max-width:none}.notes{grid-template-columns:1fr}.topbar{padding:12px 16px}}
+</style></head>
 <body>
-<header><div class="logo">✦ Quick<span>Note</span></div><div class="status" id="installStatus">Your personal workspace</div></header>
+<header class="topbar"><div class="brand"><div class="mark">✦</div><div>Quick<span>Note</span></div></div><button class="icon" onclick="about()" aria-label="About">?</button></header>
 <main>
-<section class="intro"><h1>Your workspace.</h1><p>Save ideas, scripts and important notes. Find them whenever you need.</p></section>
+<section class="hero"><div><div class="eyebrow">YOUR PERSONAL WORKSPACE</div><h1>Make space for ideas.</h1><p class="sub">Keep your notes, scripts and thoughts together.</p></div><button class="primary" onclick="openEditor()">＋ Create new</button></section>
+<section class="stats"><div class="stat"><strong id="totalStat">0</strong><span>Total items</span></div><div class="stat"><strong id="notesStat">0</strong><span>Notes</span></div><div class="stat"><strong id="scriptsStat">0</strong><span>Scripts</span></div></section>
+<div class="toolbar"><div class="searchbox"><b>⌕</b><input class="search" id="search" type="search" placeholder="Search titles, text or categories..." oninput="render()"></div><select class="filter" id="categoryFilter" onchange="render()"><option value="">All categories</option><option>General</option><option>School</option><option>Teaching</option><option>Work</option><option>Personal</option><option>Other</option></select></div>
 <div class="tabs"><button class="tab active" id="notesTab" onclick="switchTab('note')">📝 My Notes</button><button class="tab" id="scriptsTab" onclick="switchTab('script')">📋 My Scripts</button></div>
-<input class="search" id="search" type="search" placeholder="🔍 Search your notes and scripts..." oninput="render()">
-<div class="toolbar"><button class="btn primary" onclick="openEditor()">＋ Create new</button><div class="count" id="count">0 items</div></div>
-<section class="items" id="items"></section>
-</main>
-<footer class="footer">QuickNote · Your notes, always organized.</footer>
-<div class="modal" id="modal"><div class="dialog">
-<h2 id="modalTitle">Create new note</h2>
-<label for="title">Title</label><input id="title" maxlength="100" placeholder="Enter a title">
-<label for="category">Category</label><select id="category"><option>General</option><option>School</option><option>Teaching</option><option>Work</option><option>Personal</option><option>Other</option></select>
-<label for="content">Your text</label><textarea id="content" placeholder="Write or paste your text here..."></textarea>
-<div class="dialog-actions"><button class="btn" onclick="closeEditor()">Cancel</button><button class="btn primary" onclick="saveItem()">Save</button></div>
-</div></div>
+<div class="listhead"><h2 id="listTitle">Your notes</h2><span class="count" id="count">0 notes</span></div><section class="notes" id="items"></section>
+</main><footer>QuickNote · Your ideas, kept in one place.</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div class="modalhead"><h2 id="modalTitle">Create a note</h2><button class="close" onclick="closeEditor()" aria-label="Close">×</button></div>
+<label for="title">Title</label><input class="field" id="title" maxlength="100" placeholder="Give it a title...">
+<label for="category">Category</label><select class="field" id="category"><option>General</option><option>School</option><option>Teaching</option><option>Work</option><option>Personal</option><option>Other</option></select>
+<label for="content">Your text</label><textarea class="field" id="content" placeholder="Start writing..."></textarea>
+<div class="modalactions"><button class="cancel" onclick="closeEditor()">Cancel</button><button class="save" onclick="saveItem()">Save item</button></div></div></div>
 <script>
-let items=[];try{items=JSON.parse(localStorage.getItem('quicknote_items')||'[]')}catch(e){items=[]}
-let currentType='note',editingId=null;
-function store(){try{localStorage.setItem('quicknote_items',JSON.stringify(items))}catch(e){alert('Storage is full. Export or delete some content.')}} 
-function switchTab(type){currentType=type;document.getElementById('notesTab').classList.toggle('active',type==='note');document.getElementById('scriptsTab').classList.toggle('active',type==='script');render()}
-function openEditor(id=null){editingId=id;let x=items.find(v=>v.id===id);document.getElementById('modalTitle').textContent=x?'Edit item':currentType==='note'?'Create new note':'Create new script';document.getElementById('title').value=x?.title||'';document.getElementById('content').value=x?.content||'';document.getElementById('category').value=x?.category||'General';document.getElementById('modal').classList.add('show')}
-function closeEditor(){document.getElementById('modal').classList.remove('show');editingId=null}
-function saveItem(){let title=document.getElementById('title').value.trim(),content=document.getElementById('content').value.trim(),category=document.getElementById('category').value;if(!title||!content){alert('Please enter a title and some text.');return}if(editingId!==null){let x=items.find(v=>v.id===editingId);if(x)Object.assign(x,{title,content,category})}else{items.unshift({id:Date.now(),type:currentType,title,content,category,date:new Date().toLocaleDateString()})}store();closeEditor();render()}
-async function copyItem(id){let x=items.find(v=>v.id===id);if(!x)return;let text=x.title+'\\n\\n'+x.content;try{await navigator.clipboard.writeText(text);alert('Copied!')}catch(e){let a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();let ok=document.execCommand('copy');a.remove();alert(ok?'Copied!':'Copy was blocked by your browser.')}}
-function deleteItem(id){if(!confirm('Delete this item?'))return;items=items.filter(v=>v.id!==id);store();render()}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
-function render(){let q=document.getElementById('search').value.toLowerCase();let shown=items.filter(x=>x.type===currentType&&(x.title+' '+x.content+' '+x.category).toLowerCase().includes(q));document.getElementById('count').textContent=shown.length+(currentType==='note'?' notes':' scripts');let el=document.getElementById('items');if(!shown.length){el.innerHTML=`<div class="empty"><div style="font-size:38px">${currentType==='note'?'📝':'📋'}</div><strong>Nothing here yet</strong>Create your first ${currentType} to get started.</div>`;return}el.innerHTML=shown.map(x=>`<article class="item"><h3>${esc(x.title)}</h3><p>${esc(x.content)}</p><div class="meta">${esc(x.category)} · ${esc(x.date||'')}</div><div class="actions"><button onclick="copyItem(${x.id})">📋 Copy</button><button onclick="openEditor(${x.id})">✏️ Edit</button><button class="danger" onclick="deleteItem(${x.id})">🗑 Delete</button></div></article>`).join('')}
-render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.installPrompt=e;document.getElementById('installStatus').textContent='Ready to install'});
-</script>
-</body></html>
+let items=[];try{items=JSON.parse(localStorage.getItem("quicknote_items")||"[]");if(!Array.isArray(items))items=[]}catch(e){items=[]}
+let currentType="note",editingId=null;
+function store(){localStorage.setItem("quicknote_items",JSON.stringify(items))}
+function switchTab(type){currentType=type;notesTab.classList.toggle("active",type==="note");scriptsTab.classList.toggle("active",type==="script");listTitle.textContent=type==="note"?"Your notes":"Your scripts";render()}
+function openEditor(id=null){editingId=id;const old=items.find(x=>String(x.id)===String(id));modalTitle.textContent=old?"Edit item":currentType==="note"?"Create a note":"Create a script";title.value=old?old.title||"":"";content.value=old?old.content||"":"";category.value=old?old.category||"General":"General";modal.classList.add("show");setTimeout(()=>title.focus(),50)}
+function closeEditor(){modal.classList.remove("show");editingId=null}
+function saveItem(){const t=title.value.trim(),c=content.value.trim(),cat=category.value;if(!t||!c){alert("Please enter a title and some text.");return}if(editingId!==null){const x=items.find(x=>String(x.id)===String(editingId));if(x){x.title=t;x.content=c;x.category=cat;x.date=new Date().toLocaleDateString()}}else items.unshift({id:Date.now(),type:currentType,title:t,content:c,category:cat,date:new Date().toLocaleDateString()});store();closeEditor();render()}
+function copyItem(id){const x=items.find(x=>String(x.id)===String(id));if(!x)return;const s=x.title+"\n\n"+x.content;if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(s).then(()=>alert("Copied successfully!")).catch(()=>fallbackCopy(s));else fallbackCopy(s)}
+function fallbackCopy(s){const a=document.createElement("textarea");a.value=s;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{alert(document.execCommand("copy")?"Copied successfully!":"Copy failed. Please select the text manually.")}catch(e){alert("Copy failed. Please select the text manually.")}a.remove()}
+function deleteItem(id){if(!confirm("Delete this item? This cannot be undone."))return;items=items.filter(x=>String(x.id)!==String(id));store();render()}
+function about(){alert("QuickNote\nYour personal space for notes and scripts.\n\nYour items are stored on this device in your browser.")}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function render(){const q=search.value.toLowerCase().trim(),cat=categoryFilter.value;const filtered=items.filter(x=>x.type===currentType&&(!cat||x.category===cat)&&(String(x.title||"")+" "+String(x.content||"")+" "+String(x.category||"")).toLowerCase().includes(q));totalStat.textContent=items.length;notesStat.textContent=items.filter(x=>x.type==="note").length;scriptsStat.textContent=items.filter(x=>x.type==="script").length;count.textContent=filtered.length+(currentType==="note"?" notes":" scripts");if(!filtered.length){itemsEl.innerHTML=`<div class="empty"><div class="emoji">${currentType==="note"?"📝":"📋"}</div><h3>${q||cat?"No matching items":"Nothing here yet"}</h3><p>${q||cat?"Try another search or category.":"Create your first "+currentType+" and it will appear here."}</p></div>`;return}itemsEl.innerHTML=filtered.map(x=>`<article class="note"><div class="notehead"><span class="tag">${esc(x.category||"General")}</span><span class="count">${esc(x.date||"")}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.content)}</p><div class="buttons"><button onclick="copyItem('${esc(x.id)}')">▢ Copy</button><button onclick="openEditor('${esc(x.id)}')">✎ Edit</button><button class="del" aria-label="Delete" onclick="deleteItem('${esc(x.id)}')">×</button></div></article>`).join("")}
+const itemsEl=document.getElementById("items");
+modal.addEventListener("click",e=>{if(e.target===modal)closeEditor()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEditor()});render();
+</script></body></html>
