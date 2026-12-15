@@ -81,8 +81,35 @@ body{background:radial-gradient(ellipse at 50% -20%,var(--glow) 0,transparent 48
 <label for="category">Category</label><select class="field" id="category"><option>General</option><option>School</option><option>Teaching</option><option>Work</option><option>Personal</option><option>Other</option></select>
 <label for="content">Your text</label><textarea class="field" id="content" placeholder="Start writing..."></textarea>
 <div class="modalactions"><button class="cancel" onclick="closeEditor()">Cancel</button><button class="save" onclick="saveItem()">Save item</button></div></div></div>
+
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true"><div class="dialog">
+ <div class="modalhead"><h2>🎨 Appearance</h2><button class="close" onclick="closeSettings()" aria-label="Close">×</button></div>
+ <p class="sub">Choose a preset or make your own colors.</p>
+ <div class="theme-grid" id="themeChoices">
+  <button class="theme-choice" data-theme="purple" onclick="applyPreset('purple')"><span class="theme-swatch" style="background:#9560e8"></span>Purple night</button>
+  <button class="theme-choice" data-theme="blue" onclick="applyPreset('blue')"><span class="theme-swatch" style="background:#3988e8"></span>Ocean blue</button>
+  <button class="theme-choice" data-theme="green" onclick="applyPreset('green')"><span class="theme-swatch" style="background:#28a879"></span>Forest green</button>
+  <button class="theme-choice" data-theme="rose" onclick="applyPreset('rose')"><span class="theme-swatch" style="background:#e05b91"></span>Rose</button>
+  <button class="theme-choice" data-theme="amber" onclick="applyPreset('amber')"><span class="theme-swatch" style="background:#d99428"></span>Amber</button>
+  <button class="theme-choice" data-theme="mono" onclick="applyPreset('mono')"><span class="theme-swatch" style="background:#9ca3af"></span>Midnight gray</button>
+ </div>
+ <div class="custom-colors">
+  <label class="color-field">Accent color <input id="accentPicker" type="color" value="#9560e8" oninput="applyCustomColors()"></label>
+  <label class="color-field">Background <input id="backgroundPicker" type="color" value="#0d0a14" oninput="applyCustomColors()"></label>
+ </div>
+ <div class="modalactions"><button class="cancel" onclick="resetTheme()">Reset default</button><button class="save" onclick="closeSettings()">Done</button></div>
+</div></div>
+<div class="modal" id="eventModal" role="dialog" aria-modal="true"><div class="dialog">
+ <div class="modalhead"><h2>Schedule an event</h2><button class="close" onclick="closeEvent()" aria-label="Close">×</button></div>
+ <label for="eventTitle">Event title</label><input class="field" id="eventTitle" maxlength="100" placeholder="e.g. Study time">
+ <label for="eventDate">Date</label><input class="field" id="eventDate" type="date">
+ <label for="eventTime">Time</label><input class="field" id="eventTime" type="time">
+ <label for="eventDetails">Details (optional)</label><textarea class="field" id="eventDetails" placeholder="Add a reminder or details..." style="min-height:90px"></textarea>
+ <div class="modalactions"><button class="cancel" onclick="closeEvent()">Cancel</button><button class="save" onclick="saveEvent()">Save schedule</button></div>
+</div></div>
+
 <script>
-let items=[];try{items=JSON.parse(localStorage.getItem("quicknote_items")||"[]");if(!Array.isArray(items))items=[]}catch(e){items=[]}
+let items=[]try{items=JSON.parse(localStorage.getItem("quicknote_items")||"[]");if(!Array.isArray(items))items=[]}catch(e){items=[]}
 let currentType="note",editingId=null;
 function store(){localStorage.setItem("quicknote_items",JSON.stringify(items))}
 function switchTab(type){currentType=type;notesTab.classList.toggle("active",type==="note");scriptsTab.classList.toggle("active",type==="script");listTitle.textContent=type==="note"?"Your notes":"Your scripts";render()}
