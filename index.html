@@ -46,10 +46,22 @@ footer{text-align:center;color:#746780;font-size:11px;padding:25px}
 .cal-day.dim{opacity:.35}.cal-day.today{border-color:#bd91ff;box-shadow:inset 0 0 0 1px #bd91ff}.cal-day strong{font-size:12px}.cal-dot{display:block;margin-top:5px;padding:3px 4px;border-radius:5px;background:#7040bb66;color:#e6d5ff;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .event-list{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}.event-list h3{font-size:14px;margin-bottom:9px}.event-row{padding:10px;margin:7px 0;border-radius:10px;background:#21182c;display:flex;justify-content:space-between;gap:8px;font-size:12px}.event-row small{display:block;color:var(--muted);margin-top:4px}.event-row button{border:0;background:none;color:#ffafc0}
 @media(max-width:560px){.calendar-wrap{padding:12px}.cal-day{min-height:54px;padding:4px}.cal-dot{font-size:8px;padding:2px}}
+
+/* Theme customization */
+:root{--topbar:#0d0a14ed;--glow:#38204f}
+body{background:radial-gradient(ellipse at 50% -20%,var(--glow) 0,transparent 48%),var(--bg)}
+.topbar{background:var(--topbar)}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.theme-choice{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--txt);text-align:left}
+.theme-choice.active{outline:2px solid var(--light);border-color:var(--light)}
+.theme-swatch{width:24px;height:24px;border-radius:8px;border:1px solid #ffffff44;flex:none}
+.custom-colors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.color-field{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--txt);font-size:12px}
+.color-field input{width:38px;height:32px;border:0;background:none;padding:0}
 </style></head>
 <body>
 <div id="appSplash" aria-label="QuickNote loading"><div class="splash-inner"><img class="splash-logo" src="./icons/quicknote.svg" alt=""><div class="splash-name">Quick<span>Note</span></div><div class="splash-caption">YOUR IDEAS, KEPT IN ONE PLACE</div></div></div>
-<header class="topbar"><div class="brand"><div class="mark">✦</div><div>Quick<span>Note</span></div></div><button class="icon" onclick="about()" aria-label="About">?</button></header>
+<header class="topbar"><div class="brand"><div class="mark">✦</div><div>Quick<span>Note</span></div></div><div style="display:flex;gap:8px"><button class="icon" onclick="openSettings()" aria-label="Settings">⚙</button><button class="icon" onclick="about()" aria-label="About">?</button></div></header>
 <main>
 <section class="hero"><div><div class="eyebrow">YOUR PERSONAL WORKSPACE</div><h1>Make space for ideas.</h1><p class="sub">Keep your notes, scripts and thoughts together.</p></div><button class="primary" onclick="openEditor()">＋ Create new</button></section>
 <section class="stats"><div class="stat"><strong id="totalStat">0</strong><span>Total items</span></div><div class="stat"><strong id="notesStat">0</strong><span>Notes</span></div><div class="stat"><strong id="scriptsStat">0</strong><span>Scripts</span></div></section>
@@ -104,8 +116,27 @@ function renderCalendar(){
  upcomingEvents.innerHTML=upcoming.length?upcoming.map(e=>'<div class="event-row"><div><b>'+esc(e.title)+'</b><small>'+esc(e.date)+(e.time?' · '+esc(e.time):'')+(e.details?' · '+esc(e.details):'')+'</small></div><button onclick="removeEvent(\''+esc(e.id)+'\')" aria-label="Delete event">×</button></div>').join(""):'<p class="sub">No upcoming events. Add one to plan your day.</p>';
 }
 eventModal.addEventListener("click",e=>{if(e.target===eventModal)closeEvent()});
-\nconst itemsEl=document.getElementById("items");
-modal.addEventListener("click",e=>{if(e.target===modal)closeEditor()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEditor()});render();
+\n
+const themePresets={
+ purple:{accent:"#9560e8",light:"#c6a5ff",bg:"#0d0a14",panel:"#191322",panel2:"#241a31",line:"#392a49",txt:"#f7f2ff",muted:"#ad9fbc",glow:"#38204f"},
+ blue:{accent:"#3988e8",light:"#9bcaff",bg:"#08111d",panel:"#111e2d",panel2:"#192b40",line:"#29435e",txt:"#f2f7ff",muted:"#9eafc4",glow:"#163d68"},
+ green:{accent:"#28a879",light:"#8ce2c0",bg:"#081510",panel:"#11241c",panel2:"#193629",line:"#2b5140",txt:"#f0fff7",muted:"#a1c4b0",glow:"#174b35"},
+ rose:{accent:"#e05b91",light:"#ffadd0",bg:"#180b13",panel:"#281522",panel2:"#3a1c30",line:"#60304b",txt:"#fff4f8",muted:"#c9a3b5",glow:"#602343"},
+ amber:{accent:"#d99428",light:"#ffd18a",bg:"#171108",panel:"#261d10",panel2:"#392a15",line:"#5a4524",txt:"#fff9ed",muted:"#c8b48f",glow:"#594018"},
+ mono:{accent:"#9ca3af",light:"#e5e7eb",bg:"#0b0d10",panel:"#171a1f",panel2:"#22262d",line:"#3a404a",txt:"#f5f6f8",muted:"#a5abb5",glow:"#303744"}
+};
+function setTheme(t){const root=document.documentElement;for(const [k,v] of Object.entries(t))root.style.setProperty("--"+k,v);root.style.setProperty("--topbar",t.bg+"ed");}
+function applyPreset(name){const t=themePresets[name];if(!t)return;setTheme(t);localStorage.setItem("quicknote_theme",JSON.stringify({preset:name,colors:t}));accentPicker.value=t.accent;backgroundPicker.value=t.bg;updateThemeSelection(name)}
+function applyCustomColors(){const accent=accentPicker.value,bg=backgroundPicker.value;const t={...themePresets.purple,accent,light:accent,bg,glow:accent};setTheme(t);localStorage.setItem("quicknote_theme",JSON.stringify({preset:"custom",colors:t}));updateThemeSelection("custom")}
+function updateThemeSelection(name){document.querySelectorAll(".theme-choice").forEach(b=>b.classList.toggle("active",b.dataset.theme===name))}
+function resetTheme(){applyPreset("purple")}
+function openSettings(){settingsModal.classList.add("show")}
+function closeSettings(){settingsModal.classList.remove("show")}
+function loadTheme(){try{const saved=JSON.parse(localStorage.getItem("quicknote_theme")||"null");if(saved&&saved.colors){setTheme(saved.colors);accentPicker.value=saved.colors.accent||"#9560e8";backgroundPicker.value=saved.colors.bg||"#0d0a14";updateThemeSelection(saved.preset||"custom")}else applyPreset("purple")}catch(e){applyPreset("purple")}}
+settingsModal.addEventListener("click",e=>{if(e.target===settingsModal)closeSettings()});
+
+const itemsEl=document.getElementById("items");
+modal.addEventListener("click",e=>{if(e.target===modal)closeEditor()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEditor()});render();renderCalendar();loadTheme();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
