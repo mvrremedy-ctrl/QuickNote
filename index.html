@@ -109,6 +109,9 @@ body{background:radial-gradient(ellipse at 50% -20%,var(--glow) 0,transparent 48
 </div></div>
 
 <script>
+// Fail-safe: never leave the startup logo covering the app if another script error occurs.
+window.setTimeout(()=>{const splash=document.getElementById("appSplash");if(splash)splash.classList.add("hide")},1800);
+window.addEventListener("error",()=>{const splash=document.getElementById("appSplash");if(splash)splash.classList.add("hide")});
 let items=[];
 try{items=JSON.parse(localStorage.getItem("quicknote_items")||"[]");if(!Array.isArray(items))items=[]}catch(e){items=[]}
 let currentType="note",editingId=null;
