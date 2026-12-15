@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d19">
+<meta name="description" content="QuickNote - notes, scripts and study tools in one place.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>QuickNote</title>
+<style>
+:root{color-scheme:dark;--bg:#100d19;--panel:#1d1728;--line:#382d48;--purple:#8652d0;--text:#f5f3ff;--muted:#aaa0b8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif;min-height:100vh}
+header{padding:18px max(18px,calc((100vw - 900px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#100d19ed;backdrop-filter:blur(12px);z-index:2}
+.logo{font-size:23px;font-weight:800;color:#c4a5ff}.logo span{color:white}.status{font-size:12px;color:#b9a8d1}
+main{max-width:900px;margin:auto;padding:26px 18px 90px}.intro{margin-bottom:24px}.intro h1{font-size:28px;margin:0 0 7px}.intro p{color:var(--muted);margin:0}
+.tabs{display:flex;gap:9px;margin:22px 0 16px}.tab,.btn{border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:#211a2d;color:#d9c9ed;font-weight:650;cursor:pointer}.tab.active,.btn.primary{background:var(--purple);border-color:var(--purple);color:white}
+.search{width:100%;padding:14px;border-radius:12px;background:#1c1726;border:1px solid var(--line);color:white;font-size:15px;outline:none;margin-bottom:16px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.count{color:var(--muted);font-size:13px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px}.item{background:var(--panel);border:1px solid #342842;border-radius:15px;padding:17px;min-width:0}.item h3{margin:0 0 9px;font-size:17px;overflow-wrap:anywhere}.item p{color:#b8aec5;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:130px;overflow:hidden}.meta{font-size:11px;color:#927eaa;margin-top:12px}.actions{display:flex;gap:8px;margin-top:14px}.actions button{flex:1;padding:9px 6px;border:0;border-radius:8px;background:#30243e;color:#e0d2f2;cursor:pointer}.actions .danger{background:#48232e;color:#ffb6c3}.empty{grid-column:1/-1;text-align:center;padding:55px 15px;color:#9b8eaa}.empty strong{display:block;font-size:20px;color:#ddd2eb;margin:10px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.dialog{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:#211a2d;border:1px solid #49365f;border-radius:18px;padding:21px}.dialog h2{margin:0 0 16px}.dialog label{display:block;color:#c4b5d8;font-size:13px;margin:13px 0 7px}.dialog input,.dialog textarea,.dialog select{width:100%;padding:12px;background:#130f1b;border:1px solid #49365f;border-radius:9px;color:white;font:inherit}.dialog textarea{min-height:170px;resize:vertical}.dialog-actions{display:flex;gap:10px;margin-top:17px}.dialog-actions button{flex:1}.footer{text-align:center;color:#766b83;padding:22px;font-size:12px}
+@media(max-width:480px){.intro h1{font-size:24px}.items{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="logo">✦ Quick<span>Note</span></div><div class="status" id="installStatus">Your personal workspace</div></header>
+<main>
+<section class="intro"><h1>Your workspace.</h1><p>Save ideas, scripts and important notes. Find them whenever you need.</p></section>
+<div class="tabs"><button class="tab active" id="notesTab" onclick="switchTab('note')">📝 My Notes</button><button class="tab" id="scriptsTab" onclick="switchTab('script')">📋 My Scripts</button></div>
+<input class="search" id="search" type="search" placeholder="🔍 Search your notes and scripts..." oninput="render()">
+<div class="toolbar"><button class="btn primary" onclick="openEditor()">＋ Create new</button><div class="count" id="count">0 items</div></div>
+<section class="items" id="items"></section>
+</main>
+<footer class="footer">QuickNote · Your notes, always organized.</footer>
+<div class="modal" id="modal"><div class="dialog">
+<h2 id="modalTitle">Create new note</h2>
+<label for="title">Title</label><input id="title" maxlength="100" placeholder="Enter a title">
+<label for="category">Category</label><select id="category"><option>General</option><option>School</option><option>Teaching</option><option>Work</option><option>Personal</option><option>Other</option></select>
+<label for="content">Your text</label><textarea id="content" placeholder="Write or paste your text here..."></textarea>
+<div class="dialog-actions"><button class="btn" onclick="closeEditor()">Cancel</button><button class="btn primary" onclick="saveItem()">Save</button></div>
+</div></div>
+<script>
+let items=[];try{items=JSON.parse(localStorage.getItem('quicknote_items')||'[]')}catch(e){items=[]}
+let currentType='note',editingId=null;
+function store(){try{localStorage.setItem('quicknote_items',JSON.stringify(items))}catch(e){alert('Storage is full. Export or delete some content.')}} 
+function switchTab(type){currentType=type;document.getElementById('notesTab').classList.toggle('active',type==='note');document.getElementById('scriptsTab').classList.toggle('active',type==='script');render()}
+function openEditor(id=null){editingId=id;let x=items.find(v=>v.id===id);document.getElementById('modalTitle').textContent=x?'Edit item':currentType==='note'?'Create new note':'Create new script';document.getElementById('title').value=x?.title||'';document.getElementById('content').value=x?.content||'';document.getElementById('category').value=x?.category||'General';document.getElementById('modal').classList.add('show')}
+function closeEditor(){document.getElementById('modal').classList.remove('show');editingId=null}
+function saveItem(){let title=document.getElementById('title').value.trim(),content=document.getElementById('content').value.trim(),category=document.getElementById('category').value;if(!title||!content){alert('Please enter a title and some text.');return}if(editingId!==null){let x=items.find(v=>v.id===editingId);if(x)Object.assign(x,{title,content,category})}else{items.unshift({id:Date.now(),type:currentType,title,content,category,date:new Date().toLocaleDateString()})}store();closeEditor();render()}
+async function copyItem(id){let x=items.find(v=>v.id===id);if(!x)return;let text=x.title+'\\n\\n'+x.content;try{await navigator.clipboard.writeText(text);alert('Copied!')}catch(e){let a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();let ok=document.execCommand('copy');a.remove();alert(ok?'Copied!':'Copy was blocked by your browser.')}}
+function deleteItem(id){if(!confirm('Delete this item?'))return;items=items.filter(v=>v.id!==id);store();render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+function render(){let q=document.getElementById('search').value.toLowerCase();let shown=items.filter(x=>x.type===currentType&&(x.title+' '+x.content+' '+x.category).toLowerCase().includes(q));document.getElementById('count').textContent=shown.length+(currentType==='note'?' notes':' scripts');let el=document.getElementById('items');if(!shown.length){el.innerHTML=`<div class="empty"><div style="font-size:38px">${currentType==='note'?'📝':'📋'}</div><strong>Nothing here yet</strong>Create your first ${currentType} to get started.</div>`;return}el.innerHTML=shown.map(x=>`<article class="item"><h3>${esc(x.title)}</h3><p>${esc(x.content)}</p><div class="meta">${esc(x.category)} · ${esc(x.date||'')}</div><div class="actions"><button onclick="copyItem(${x.id})">📋 Copy</button><button onclick="openEditor(${x.id})">✏️ Edit</button><button class="danger" onclick="deleteItem(${x.id})">🗑 Delete</button></div></article>`).join('')}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.installPrompt=e;document.getElementById('installStatus').textContent='Ready to install'});
+</script>
+</body></html>
