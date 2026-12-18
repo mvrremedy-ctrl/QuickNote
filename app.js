@@ -130,7 +130,7 @@ if (page === "home") {
   $("scriptCount").textContent = notes.filter(item => item && itemType(item) === "script").length;
   $("eventCount").textContent = events.length;
   const recent = $("recent");
-  const latest = notes.slice().sort((a,b) => String(b.date || "").localeCompare(String(a.date || ""))).slice(0,4);
+  const latest = notes.slice(0,4);
   recent.innerHTML = latest.length ? latest.map(item => {
     const target = itemType(item) === "script" ? "scripts.html" : "notes.html";
     return '<a class="event" style="display:block;color:inherit;text-decoration:none" href="./'+target+'?open='+encodeURIComponent(String(item.id))+'"><b>'+esc(item.title || "Untitled")+'</b><small>'+ (itemType(item) === "script" ? "Script" : "Note")+' · Open to read →</small></a>';
