@@ -17,6 +17,13 @@ if (!Array.isArray(events)) events = [];
 const page = document.body.dataset.page;
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const dateKey = date => date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+// Automatically remove calendar events after their scheduled day has passed.
+const todayKey = dateKey(new Date());
+const activeEvents = events.filter(item => !item || !/^\d{4}-\d{2}-\d{2}$/.test(item.date || "") || item.date >= todayKey);
+if (activeEvents.length !== events.length) {
+  events = activeEvents;
+  write(KEYS.events, events);
+}
 const validId = value => typeof value === "string" || (typeof value === "number" && Number.isFinite(value));
 function saveAll() {
   const itemsSaved = write(KEYS.items, notes);
