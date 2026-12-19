@@ -1,4 +1,4 @@
-const CACHE_NAME = "quicknote-v13";
+const CACHE_NAME = "quicknote-v14";
 const APP_SHELL = ["./","./index.html","./notes.html","./scripts.html","./calendar.html","./storage.html","./settings.html","./styles.css","./app.js","./manifest.json"];
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{
